@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3ed">
+  <meta name="theme-color" content="#f4f4f2">
   <meta name="description" content="Покажи, сколько у тебя сейчас сил. Четыре состояния, один значок в Telegram.">
   <title>Батарейка — как ты сейчас?</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,34 +13,32 @@
 </head>
 <body>
   <main>
-    <header><span class="brand"><span aria-hidden="true">▰</span> батарейка</span><span class="eyebrow">МОЙ РИТМ</span></header>
+    <header><span class="brand"><span aria-hidden="true">▰</span> батарейка</span><a href="#about">Как работает</a></header>
     <section class="intro">
-      <p class="eyebrow">МИНУТА ДЛЯ СЕБЯ</p>
-      <h1>Как ты<br><em>сейчас?</em></h1>
-      <p class="lead">Не обязательно быть на максимуме.</p>
+      <h1>Мой заряд</h1>
+      <p class="lead">Выбери состояние. Его увидят рядом с именем.</p>
     </section>
-    <div class="instrument" aria-hidden="true">
-      <div class="battery-cap"></div>
-      <div class="battery"><i></i><i></i><i></i><i></i></div>
-      <span class="tick left">МЕНЬШЕ СИЛ</span><span class="tick right">БОЛЬШЕ СИЛ</span>
+    <div class="instrument">
+      <div class="instrument-top"><span>Предпросмотр</span><span aria-hidden="true" class="signal">●</span></div>
+      <div class="battery" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="reading"><h2 id="reading-title">Есть силы</h2><p id="reading-description">Хватает энергии на дела и общение.</p></div>
     </div>
-    <div class="reading"><h2 id="reading-title">Есть силы</h2><p id="reading-description">Хватает энергии на дела и общение.</p></div>
     <form id="state-form" aria-label="Моё состояние">
       <fieldset class="levels"><legend class="sr-only">Сколько сейчас сил?</legend>
-        <div><input type="radio" name="level" id="level-0" value="0"><label for="level-0"><span class="level-mark">Ⅰ</span>Без сил</label></div>
-        <div><input type="radio" name="level" id="level-1" value="1"><label for="level-1"><span class="level-mark">Ⅱ</span>Перегруз</label></div>
-        <div><input type="radio" name="level" id="level-2" value="2"><label for="level-2"><span class="level-mark">Ⅲ</span>Устаю</label></div>
-        <div><input type="radio" name="level" id="level-3" value="3" checked><label for="level-3"><span class="level-mark">Ⅳ</span>Есть силы</label></div>
+        <div><input type="radio" name="level" id="level-0" value="0"><label for="level-0"><span class="level-mark" aria-hidden="true">01</span><span>Без сил</span><span class="choice" aria-hidden="true"></span></label></div>
+        <div><input type="radio" name="level" id="level-1" value="1"><label for="level-1"><span class="level-mark" aria-hidden="true">02</span><span>Перегруз</span><span class="choice" aria-hidden="true"></span></label></div>
+        <div><input type="radio" name="level" id="level-2" value="2"><label for="level-2"><span class="level-mark" aria-hidden="true">03</span><span>Устаю</span><span class="choice" aria-hidden="true"></span></label></div>
+        <div><input type="radio" name="level" id="level-3" value="3" checked><label for="level-3"><span class="level-mark" aria-hidden="true">04</span><span>Есть силы</span><span class="choice" aria-hidden="true"></span></label></div>
       </fieldset>
       <p id="saved-hint" class="small centered">Твой выбор остаётся на этом устройстве.</p>
-      <fieldset class="duration"><legend>На какое время?</legend><div class="segments">
+      <fieldset class="duration"><legend>Срок статуса</legend><div class="segments">
         <div><input type="radio" id="hour" name="duration" value="3600"><label for="hour">1 час</label></div>
         <div><input type="radio" id="three" name="duration" value="10800" checked><label for="three">3 часа</label></div>
         <div><input type="radio" id="today" name="duration" value="today"><label for="today">До конца дня</label></div>
       </div></fieldset>
-      <div class="actions"><button type="submit" id="apply">Поставить значок в Telegram <span aria-hidden="true">↗</span></button><p id="platform-hint" class="small">Для значка возле имени нужен Telegram Premium.</p></div>
+      <div class="actions"><button type="submit" id="apply">Установить статус <span aria-hidden="true">→</span></button><p id="platform-hint" class="small">Для значка возле имени нужен Telegram Premium.</p></div>
       <p id="feedback" role="status" aria-live="polite"></p>
-      <details class="message"><summary>Подсказать, как со мной общаться <span aria-hidden="true">+</span></summary>
+      <details class="message"><summary>Добавить просьбу к сообщению <span aria-hidden="true">+</span></summary>
         <label for="communication" class="small">Короткая просьба для сообщения</label>
         <select id="communication" name="communication"><option value="">Без просьбы</option><option>Можно звонить</option><option>Лучше текстом</option><option>Отвечу позже</option><option>Нужна тишина</option><option>Буду рад поддержке</option></select>
         <p id="message-preview" class="message-preview"></p>
@@ -48,7 +46,7 @@
         <p class="small">Просьба отправляется текстом. В статусе будет только батарейка.</p>
       </details>
     </form>
-    <footer><p>Можно замедлиться. Можно передумать.</p><details><summary>Об этой батарейке</summary><p>Это твоя оценка состояния. Никаких измерений, диагнозов и правильных ответов. Выбор хранится только в этом браузере. История состояний не собирается.</p><p>Значок заменяет текущий эмодзи-статус и снимается Telegram по окончании выбранного срока. Он виден рядом с именем и не предназначен только для близких. Установка всегда требует твоего подтверждения.</p><p>Идея вдохновлена <a href="https://stress.valeriizhyla.com/" target="_blank" rel="noopener noreferrer">Emotional Damage</a>. Значки — <a href="https://t.me/addemoji/DMJBatteryChargeStatus" target="_blank" rel="noopener noreferrer">DMJ Stickers</a>.</p></details></footer>
+    <footer id="about"><details><summary>О статусе и данных</summary><p>Шкала показывает твою собственную оценку, а не результат измерения. Выбор хранится только в этом браузере. История состояний не собирается.</p><p>Значок заменяет текущий эмодзи-статус и снимается Telegram по окончании выбранного срока. Он виден рядом с именем и не предназначен только для близких. Установка всегда требует твоего подтверждения.</p><p>Идея вдохновлена <a href="https://stress.valeriizhyla.com/" target="_blank" rel="noopener noreferrer">Emotional Damage</a>. Значки — <a href="https://t.me/addemoji/DMJBatteryChargeStatus" target="_blank" rel="noopener noreferrer">DMJ Stickers</a>.</p></details></footer>
     <noscript>Для переключения батарейки включи JavaScript.</noscript>
   </main>
 </body>

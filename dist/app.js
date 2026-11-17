@@ -16,7 +16,7 @@ function render() {
   $('reading-description').textContent = levels[selected.level].description;
   document.querySelectorAll('.battery i').forEach((cell,index) => cell.classList.toggle('off',index > selected.level));
   $('message-preview').textContent = messageText(selected.level, selected.communication);
-  $('saved-hint').textContent = !storageAvailable ? 'Браузер не разрешает сохранение. Выбор действует до закрытия.' : selected.updatedAt ? `Последний выбор: ${new Date(selected.updatedAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. Можно обновить в любой момент.` : 'Твой выбор остаётся на этом устройстве.';
+  $('saved-hint').textContent = !storageAvailable ? 'Сохранение недоступно. Выбор действует до закрытия.' : selected.updatedAt ? `Выбрано ${new Date(selected.updatedAt).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · на этом устройстве` : 'Выбор сохраняется на этом устройстве.';
 }
 form.addEventListener('change', () => {
   selected = {level:Number(form.elements.level.value),duration:form.elements.duration.value,communication:form.elements.communication.value,updatedAt:Date.now()};
