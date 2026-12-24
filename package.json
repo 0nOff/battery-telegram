@@ -1,1 +1,8 @@
-{"private":true,"type":"module","scripts":{"test":"node --test model.test.js"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test model.test.js",
+    "deploy": "npm test && npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push dist/"
+  }
+}
