@@ -8,7 +8,7 @@
   <title>Батарейка — как ты сейчас?</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -36,6 +36,10 @@
         <div><input type="radio" id="three" name="duration" value="10800" checked><label for="three">3 часа</label></div>
         <div><input type="radio" id="today" name="duration" value="today"><label for="today">До конца дня</label></div>
       </div></fieldset>
+      <div id="reminders" hidden>
+        <label><input id="remind" type="checkbox"> Напомнить, когда статус закончится</label>
+        <button type="button" id="cancel" class="secondary" hidden></button>
+      </div>
       <div class="actions"><button type="submit" id="apply">Установить статус <span aria-hidden="true">→</span></button><p id="platform-hint" class="small">Для значка возле имени нужен Telegram Premium.</p></div>
       <p id="feedback" role="status" aria-live="polite"></p>
       <details class="message"><summary>Добавить просьбу к сообщению <span aria-hidden="true">+</span></summary>
@@ -46,7 +50,7 @@
         <p class="small">Просьба отправляется текстом. В статусе будет только батарейка.</p>
       </details>
     </form>
-    <footer id="about"><details><summary>О статусе и данных</summary><p>Шкала показывает твою собственную оценку, а не результат измерения. Выбор хранится только в этом браузере. История состояний не собирается.</p><p>Значок заменяет текущий эмодзи-статус и снимается Telegram по окончании выбранного срока. Он виден рядом с именем и не предназначен только для близких. Установка всегда требует твоего подтверждения.</p><p>Идея вдохновлена <a href="https://stress.valeriizhyla.com/" target="_blank" rel="noopener noreferrer">Emotional Damage</a>. Значки — <a href="https://t.me/addemoji/DMJBatteryChargeStatus" target="_blank" rel="noopener noreferrer">DMJ Stickers</a>.</p></details></footer>
+    <footer id="about"><details><summary>О статусе и данных</summary><p>Шкала показывает твою собственную оценку, а не результат измерения. Черновик хранится на устройстве. Если включить напоминание, Telegram Serverless получит твой ID, уровень и срок для разового сообщения. Отменить его можно здесь. Изменения статуса вне приложения бот не отслеживает.</p><p>Значок заменяет текущий эмодзи-статус и снимается Telegram по окончании выбранного срока. Он виден рядом с именем и не предназначен только для близких. Установка всегда требует твоего подтверждения.</p><p>Идея вдохновлена <a href="https://stress.valeriizhyla.com/" target="_blank" rel="noopener noreferrer">Emotional Damage</a>. Значки — <a href="https://t.me/addemoji/DMJBatteryChargeStatus" target="_blank" rel="noopener noreferrer">DMJ Stickers</a>.</p></details></footer>
     <noscript>Для переключения батарейки включи JavaScript.</noscript>
   </main>
 </body>
